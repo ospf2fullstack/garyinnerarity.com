@@ -95,7 +95,9 @@ async function loadTimeline() {
     events.forEach((event) => {
       const li = document.createElement('li');
       li.classList.add('timeline-entry');
-      li.dataset.type = event.type;
+
+      const eventType = typeof event.type === 'string' ? event.type : '';
+      li.dataset.type = eventType;
 
       const date = new Date(event.date + 'T12:00:00');
       const formatted = date.toLocaleDateString('en-US', {
@@ -103,13 +105,27 @@ async function loadTimeline() {
         month: 'short'
       });
 
-      li.innerHTML = `
-        <div class="timeline-date">${formatted}</div>
-        <span class="timeline-type timeline-type--${event.type}">${event.type}</span>
-        <div class="timeline-title">${event.title}</div>
-        <div class="timeline-desc">${event.description}</div>
-      `;
+      // Class tokens only. Title, description, and the visible type label are
+      // text nodes so events.json cannot inject markup.
+      const typeClass = /^[a-z0-9-]+$/i.test(eventType) ? eventType : 'unknown';
 
+      const dateEl = document.createElement('div');
+      dateEl.className = 'timeline-date';
+      dateEl.textContent = formatted;
+
+      const typeEl = document.createElement('span');
+      typeEl.className = `timeline-type timeline-type--${typeClass}`;
+      typeEl.textContent = eventType;
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'timeline-title';
+      titleEl.textContent = typeof event.title === 'string' ? event.title : '';
+
+      const descEl = document.createElement('div');
+      descEl.className = 'timeline-desc';
+      descEl.textContent = typeof event.description === 'string' ? event.description : '';
+
+      li.append(dateEl, typeEl, titleEl, descEl);
       list.appendChild(li);
     });
   } catch (err) {
@@ -557,4 +573,44 @@ loadSkillList();
       el.classList.add('revealed');
     });
   });
+})();
+
+// ── Console easter egg ─────────────────────────────────────────
+// Kept in this external file so the homepage CSP can omit unsafe-inline scripts.
+(function logConsoleGreeting() {
+  var face = [
+    "                          ",
+    "       ██████████████     ",
+    "     ██░░░░░░░░░░░░░███  ",
+    "    █░░░░░░░░░░░░░░░░░█  ",
+    "   █░░░░░░░░░░░░░░░░░░█  ",
+    "   █░░░█░░░░░░░░░█░░░░█  ",
+    "   █░░░█░░░░░░░░░█░░░░█  ",
+    "   █░░░░░░░░█░░░░░░░░░█  ",
+    "   █░░░░░░░░░░░░░░░░░░█  ",
+    "   █░░░░░█████████░░░░█  ",
+    "   █░░░░░░░░░░░░░░░░░█  ",
+    "    █░░░░░░░░░░░░░░░░█  ",
+    "     ██░░░░░░░░░░░░██   ",
+    "       ████████████     ",
+    "          █    █        ",
+    "                          "
+  ].join("\n");
+
+  var name = [
+    " ╔═══════════════════════════════════════╗",
+    " ║   GARY INNERARITY                     ║",
+    " ║   Solutions Engineer · MBA            ║",
+    " ║   garyinnerarity.com                  ║",
+    " ╚═══════════════════════════════════════╝"
+  ].join("\n");
+
+  console.log(
+    "%c" + face + "\n" + name,
+    "font-family:monospace;font-size:12px;color:#00d4ff;line-height:1.2;"
+  );
+  console.log(
+    "%c👋 Hey! Curious about the code? Check it out → github.com/ospf2fullstack",
+    "font-family:sans-serif;font-size:13px;color:#888;padding:4px 0;"
+  );
 })();

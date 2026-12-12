@@ -25,7 +25,7 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: npm install --include=dev
+        run: npm ci --include=dev
 
       # ── Dependency vulnerability scan ──────────────────────────
 
@@ -187,11 +187,15 @@ jobs:
         id: file_lists
         continue-on-error: true
         run: |
-          # Regenerate only the file lists (not the date-sensitive sitemap)
-          node notes/generate-file-list.js
+          # notes/generate-file-list.js no longer exists; blog posts and skills are the indexes.
+          # skills/generate-file-list.js also rewrites sitemap.xml with today's date, so restore
+          # the sitemap and only fail when a file list itself drifted.
+          cp sitemap.xml /tmp/sitemap.xml.before-filelist-check
+          node blog/generate-file-list.js
           node skills/generate-file-list.js
-          if ! git diff --exit-code notes/file-list.json skills/file-list.json; then
-            echo "::warning::notes/file-list.json or skills/file-list.json is out of sync with actual .md files. Run 'npm run build'."
+          cp /tmp/sitemap.xml.before-filelist-check sitemap.xml
+          if ! git diff --exit-code blog/file-list.json skills/file-list.json; then
+            echo "::warning::blog/file-list.json or skills/file-list.json is out of sync with actual .md files. Run 'npm run build'."
             exit 1
           fi
           echo "File lists are up to date"
@@ -297,7 +301,7 @@ jobs:
             BODY+="- ❌ **sitemap.xml**: Invalid XML or incorrect base URL\n"
           fi
           if [ "${{ steps.file_lists.outcome }}" = "failure" ]; then
-            BODY+="- ⚠️ **File lists**: notes/file-list.json or skills/file-list.json out of sync — run \`npm run build\`\n"
+            BODY+="- ⚠️ **File lists**: blog/file-list.json or skills/file-list.json out of sync — run \`npm run build\`\n"
           fi
 
           BODY+="\n---\n_This issue was automatically created by the [Weekly Repository Health Review](${{ github.server_url }}/${{ github.repository }}/actions/workflows/weekly-review.yml) workflow._"

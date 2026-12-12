@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- This page is inline-scripted, so script-src and style-src keep unsafe-inline. three@0.147.0 is the newest release that still ships the global UMD build and examples/js OrbitControls, and it includes the GHSA-7vvq-7r29-5vg3 fix. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'">
   <title>Gary Innerarity — Cognitive Architecture</title>
   <meta name="description" content="Interactive 3D visualization of Gary Innerarity's cognitive architecture — explore capability domains, case studies, and the systems lifecycle through an interconnected brain model.">
   <meta name="author" content="Gary Innerarity">
@@ -12,8 +14,8 @@
   <meta property="og:title" content="Gary Innerarity — Cognitive Architecture">
   <meta property="og:description" content="Interactive 3D brain visualization mapping enterprise solution domains, case studies, and the systems lifecycle.">
   <meta property="og:url" content="https://garyinnerarity.com/index-brain.html">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #050508;
@@ -1196,7 +1198,7 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js" integrity="sha384-odPBjvtXVM/5hOYIr3A1dB+flh0c3wAT3bSesIOqEGmyUA4JoKf/YTWy0XKOYAY7" crossorigin="anonymous"></script>
   <script>
     // Brain region data
     const brainRegions = {

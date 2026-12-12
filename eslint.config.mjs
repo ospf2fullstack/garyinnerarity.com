@@ -48,7 +48,6 @@ export default [
   {
     files: [
       "generate-sitemap.js",
-      "notes/generate-file-list.js",
       "skills/generate-file-list.js",
       "blog/generate-file-list.js",
     ],
